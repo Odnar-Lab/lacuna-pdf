@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna PDF</title>
+<link rel="stylesheet" href="lacuna.css">
+<main id="start">
+  <h1>Lacuna PDF</h1>
+  <p>Zieh eine PDF-Datei in dieses Fenster.</p>
+  <label class="button">PDF öffnen<input id="open" type="file" accept="application/pdf" hidden></label>
+  <button id="sample" type="button">Probeseite ansehen</button>
+  <p class="hint">Deine Dateien bleiben auf diesem Rechner.</p>
+</main>
+<embedpdf-viewer id="viewer" hidden></embedpdf-viewer>
+<script type="module" src="app.js"></script>
+</html>
