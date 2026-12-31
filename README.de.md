@@ -1,10 +1,14 @@
-# Lacuna PDF
+<p align="center"><img src="docs/logo.png" alt="" width="128"></p>
 
-**Deine PDFs bleiben bei dir.** Lesen, kommentieren, unterschreiben, schwärzen und Seiten ordnen, in einem eigenen Fenster auf deinem Rechner.
+<h1 align="center">Lacuna PDF</h1>
+
+**Alles Alltägliche rund ums PDF.** Lesen, kommentieren, unterschreiben, schwärzen und Seiten ordnen, in einem eigenen Fenster auf deinem Rechner.
 
 [English](README.md) · **Deutsch**
 
 > Frühe Version. Arbeite mit Kopien und behalte deine Originale.
+
+**[Handbuch](docs/Handbuch.md)**
 
 ## Was es kann
 - Lesen, suchen, Notizen, Textmarker, Durchstreichen und Unterstreichen

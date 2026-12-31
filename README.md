@@ -1,10 +1,14 @@
-# Lacuna PDF
+<p align="center"><img src="docs/logo.png" alt="" width="128"></p>
 
-**Your PDFs stay with you.** Read, comment, sign, redact and arrange pages in a window of its own, on your computer.
+<h1 align="center">Lacuna PDF</h1>
+
+**The everyday things you do with PDFs.** Read, comment, sign, redact and arrange pages in a window of its own, on your computer.
 
 **English** · [Deutsch](README.de.md)
 
 > Early version. Work on copies and keep your originals. The interface is German for now.
+
+**[Manual](docs/Manual.md)**
 
 ## What it does
 - Read, search, notes, highlighter pen, strikeout and underline
