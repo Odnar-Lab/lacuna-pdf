@@ -17,16 +17,25 @@
 - Reorder, rotate, delete, insert and extract pages
 - Redact: mark, then **confirm with the tick**. Only then is the content removed. “Speichern” (save) rewrites the whole file.
 
-## Get started (Windows)
-1. Install [Python 3](https://www.python.org/downloads/) if it is missing. Edge or Chrome is required.
-2. Download the [latest release](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) (**Source code (zip)**) and unpack it where the program may stay.
-3. Double-click `Installieren.cmd`. "Lacuna PDF" then appears in the Start menu and on the desktop. To try it without shortcuts, `Starten.cmd` is enough.
+## Get started
 
-No account, no further packages. To remove it, delete both shortcuts, the unpacked folder and `%LOCALAPPDATA%\LacunaPDF` (saved signatures are stored there too).
+You need [Python](https://www.python.org/downloads/) 3.10 or newer and Edge, Chrome or Chromium. Download the [latest release](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) (**Source code (zip)**), unpack it where the program may stay, and run the installer:
+
+| System | Install | Afterwards |
+|---|---|---|
+| Windows | `Installieren.cmd` | "Lacuna PDF" in the Start menu and on the desktop |
+| macOS | `Installieren.command` | App in your Applications folder and on the desktop |
+| Linux | `sh installieren.sh` | Entry in the application menu and on the desktop |
+
+To try it without shortcuts, run `Starten.cmd`, `start.command` or `start.sh`.
+
+Lacuna PDF is built on Windows. **macOS and Linux have not been tried yet.** If macOS blocks the file the first time, allow it under System Settings → Privacy & Security. Without Edge, Chrome or Chromium the page opens in your normal browser.
+
+No account, no further packages. To remove it, delete the shortcuts, the unpacked folder and the profile folder (saved signatures are stored there too): `%LOCALAPPDATA%\LacunaPDF` (Windows), `~/Library/Application Support/LacunaPDF` (macOS), `~/.local/share/LacunaPDF` or `~/snap/chromium/common/LacunaPDF` (Linux).
 
 ## Privacy and limits
 - The window only talks to a small service on your own computer (127.0.0.1). The interface is blocked from connecting anywhere else. Clicking a link inside a PDF can open a web page.
-- Saved signatures and stamps may be kept unencrypted in the profile folder `%LOCALAPPDATA%\LacunaPDF`.
+- Saved signatures and stamps may be kept unencrypted in the profile folder (paths above).
 - Little tested so far: forms, printing, large and digitally signed files.
 - Not included yet: text recognition, compression, password protection, conversion.
 

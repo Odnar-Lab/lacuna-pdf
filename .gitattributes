@@ -2,3 +2,5 @@
 *.wasm binary
 *.pdf binary
 *.cmd text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

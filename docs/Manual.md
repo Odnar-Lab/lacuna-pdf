@@ -1,57 +1,101 @@
 # Lacuna PDF – Manual
 
-## Start
+Lacuna PDF is for the everyday things you do with PDF files: reading, adding remarks, signing, filling in a form, arranging pages and redacting confidential passages. Everything happens in a window of its own on your computer. Your files are not uploaded anywhere. The interface is German, so this manual gives the German labels.
 
-- Double-click `Installieren.cmd` once, then start Lacuna PDF from the Start menu or desktop. It opens in a window of its own. The interface is German; this manual names the German labels.
-- Drag a PDF into the window or click **PDF öffnen** (open). **Probeseite ansehen** shows a sample page to try things on.
-- Closing the window ends the program.
+## Install and start
 
-## Save and open
+Unpack the download to a place where the program may stay. On Windows double-click `Installieren.cmd`, on macOS `Installieren.command`, on Linux run `sh installieren.sh`. Lacuna PDF then appears in the Start menu and on the desktop. macOS and Linux have not been tried yet.
 
-- Top right: the **down arrow** saves (also `Ctrl+S`), the page next to it opens another file.
-- Save under a new name and keep the original.
-- Save before you close.
+At the start you see an almost empty page. Drag a PDF into the window or click **PDF öffnen** (open). To try things safely first, use the sample page (**Probeseite ansehen**). All pictures in this manual were made with it.
 
-## Read and search
+![The start screen](../app/handbuch/start.jpg)
+*The start screen*
 
-- **Ansicht** (view) pages and zooms. The **magnifier** searches the text.
-- The **hand** moves the page, the **arrow** selects text and entries.
+## The window
 
-## Comment (Kommentieren)
+At the top you choose what you want to do: **Ansicht** (view), **Kommentieren** (comment), **Einfügen** (insert), **Formular** (form) or **Schwärzen** (redact). The matching tools appear below. On the left are the sidebar, zoom, hand and arrow, on the right search, the comment list, **save** (down arrow) and **open**.
 
-- Pin a **note**, **strike out**, **underline** or squiggle text.
-- **Highlighter pen**: drag across the line. Nearly straight strokes are straightened. It also works on scans.
-- There is also a freehand pen, free **text**, insert text, replace text and a callout.
-- **Esc** puts any tool away.
+![The toolbar in view mode](../app/handbuch/ansicht.jpg)
+*The toolbar in view mode*
+
+The **hand** moves the page, the **arrow** selects text and items. To put a tool away, press **Esc**.
+
+## Comment and highlight
+
+**Kommentieren** holds everything that leaves a trace in a document. You will mostly want the **highlighter**: choose it and drag across the line. Nearly straight strokes are straightened. Because you draw freely, it also works on scanned pages.
+
+![A highlighted sentence. The small menu below changes colour and comment or deletes the mark.](../app/handbuch/textmarker.jpg)
+*A highlighted sentence. The small menu below changes colour and comment or deletes the mark.*
+
+The icons from left to right:
+
+| | |
+|---|---|
+| **Note** | pin a speech bubble somewhere |
+| **Strike out, underline, squiggle** | mark existing text |
+| **Pen** | draw and scribble |
+| **Highlighter** | colour passages |
+| **Text** | write anywhere on the page |
+| **Insert text, replace text** | proofreading marks |
+| **Callout** | a box pointing at a spot |
+| **Palette and arrows** | choose colour, undo, redo |
 
 ## Sign
 
-- **Einfügen → Unterschrift → Neue Unterschrift**. Draw, type or upload, enter a name at the top and click **Speichern**.
-- Click the signature in the sidebar, then click where it belongs.
-- This is a picture of your signature, **not** a qualified electronic signature.
+Choose **Einfügen**, then the signature icon and **Neue Unterschrift** (new signature) at the bottom right. Enter a name so you can find the signature again. Then decide whether to **draw** it with the mouse (Zeichnen), **type** your name (Eingeben) or **upload** a photo of your signature (Hochladen). Initials are optional.
 
-## Forms (Formular)
+![Creating a typed signature](../app/handbuch/unterschrift-dialog.jpg)
+*Creating a typed signature*
 
-- Click existing fields and fill them in.
-- Create new ones: text field, check box, radio button, lists, button and signature field. Pick the tool and drag the field onto the page.
+After **Speichern** (save), click the signature in the sidebar and then the spot in the document. Drag it into place or resize it at the corners. It will be ready for the next document.
 
-## Arrange pages
+![The signature on the line](../app/handbuch/unterschrift-gesetzt.jpg)
+*The signature on the line*
 
-- The second icon top left opens the **page thumbnails**.
-- **Reorder**: drag a page to its new place.
-- The icons above insert a blank page, rotate or delete.
-- In the **…** menu: **Aus Datei einfügen** (insert from file, to merge PDFs), duplicate and **Seiten extrahieren** (extract pages).
+Important: this is a picture of your signature and **not** a qualified electronic signature. Where one is required, it is not enough.
 
-## Redact (Schwärzen)
+## Forms
 
-- Choose **Schwärzen** (under the small arrow in narrow windows) and drag across the spot.
-- Then **confirm with the tick** and click **Anwenden** (apply). Without this the text is still there.
-- Then **save**. Lacuna PDF rewrites the whole file. Pass on only the newly saved file.
-- Search for the word first to see that it appears nowhere else.
+If a PDF already has fields, click one and type. If not, create your own under **Formular**: choose a tool and drag out the field on the page. There are text field, checkbox, radio button, two kinds of lists, button and signature field.
 
-## Privacy and limits
+![A new text field and checkbox](../app/handbuch/formular.jpg)
+*A new text field and checkbox*
 
-- Your files are not uploaded. Clicking a link inside a PDF can open a web page.
-- Saved signatures may be kept unencrypted in `%LOCALAPPDATA%\LacunaPDF`.
-- Little tested so far: forms, printing, large and digitally signed files.
-- Not included yet: text recognition, compression, password protection, conversion.
+## Sort, split and merge pages
+
+The icon at the top left opens the **page thumbnails**. Drag a page to change the order. Click a page to rotate or delete it with the icons above. The first icon inserts a blank page.
+
+The three dots hide the two things you often need a second program for. **Aus Datei einfügen** adds the pages of another PDF, which merges documents. **Seiten extrahieren** saves the selected pages as a file of their own, which splits them off.
+
+![Sidebar with the first page selected and the menu open](../app/handbuch/seiten.jpg)
+*Sidebar with the first page selected and the menu open*
+
+## Redact
+
+A black bar on top of text only hides it. Real redaction **removes** the content from the file. It takes three steps.
+
+First: choose **Schwärzen**, then the marking tool and drag across the passage. Nothing is lost yet, it is only marked.
+
+![Marked, but still readable](../app/handbuch/schwaerzen-markiert.jpg)
+*Marked, but still readable*
+
+Second: click the **tick** and confirm with **Anwenden** (apply). This cannot be undone.
+
+![The question before removal](../app/handbuch/schwaerzen-anwenden.jpg)
+*The question before removal*
+
+Third: **save** the file, preferably under a new name. Lacuna PDF rewrites it completely. Pass on only that new file. Before you do, search for the term to make sure it does not appear elsewhere.
+
+![The account number is gone](../app/handbuch/schwaerzen-fertig.jpg)
+*The account number is gone*
+
+## Saving
+
+Save with the down arrow or `Ctrl+S`. While Lacuna PDF is young, keep your original and save under a new name. Save before you close the window.
+
+## Good to know
+
+- Clicking a link inside a PDF can open a web page.
+- Saved signatures may be kept unencrypted in the Lacuna PDF profile folder.
+- Little tested so far: filling existing forms, printing, large and digitally signed files.
+- Not included yet: text recognition, compression, password protection and conversion.

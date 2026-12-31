@@ -17,16 +17,25 @@
 - Seiten sortieren, drehen, löschen, einfügen und herauslösen
 - Schwärzen: markieren und **mit dem Haken bestätigen**. Erst dann ist der Inhalt entfernt. „Speichern“ schreibt die Datei vollständig neu.
 
-## Loslegen (Windows)
-1. [Python 3](https://www.python.org/downloads/) installieren, falls es fehlt. Edge oder Chrome müssen vorhanden sein.
-2. Die [neueste Version](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) herunterladen (**Source code (zip)**) und dorthin entpacken, wo das Programm bleiben darf.
-3. `Installieren.cmd` doppelklicken. Danach steht „Lacuna PDF“ im Startmenü und auf dem Desktop. Zum Ausprobieren ohne Verknüpfungen genügt `Starten.cmd`.
+## Loslegen
 
-Kein Konto, keine weiteren Pakete. Entfernen: beide Verknüpfungen, den entpackten Ordner und `%LOCALAPPDATA%\LacunaPDF` löschen (dort liegen auch gespeicherte Unterschriften).
+Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10 und Edge, Chrome oder Chromium. Lade die [neueste Version](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) herunter (**Source code (zip)**), entpacke sie dorthin, wo das Programm bleiben darf, und starte die Installation:
+
+| System | Installieren | Danach |
+|---|---|---|
+| Windows | `Installieren.cmd` | „Lacuna PDF“ im Startmenü und auf dem Desktop |
+| macOS | `Installieren.command` | App in deinem Programme-Ordner und auf dem Schreibtisch |
+| Linux | `sh installieren.sh` | Eintrag im Anwendungsmenü und auf dem Schreibtisch |
+
+Zum Ausprobieren ohne Verknüpfungen startest du `Starten.cmd`, `start.command` oder `start.sh`.
+
+Lacuna PDF entsteht unter Windows. **macOS und Linux sind noch nicht ausprobiert.** Sperrt macOS die Datei beim ersten Start, erlaube sie unter Systemeinstellungen → Datenschutz & Sicherheit. Ohne Edge, Chrome oder Chromium öffnet sich die Seite im normalen Browser.
+
+Kein Konto, keine weiteren Pakete. Entfernen: die Verknüpfungen, den entpackten Ordner und den Profilordner löschen (dort liegen auch gespeicherte Unterschriften): `%LOCALAPPDATA%\LacunaPDF` (Windows), `~/Library/Application Support/LacunaPDF` (macOS), `~/.local/share/LacunaPDF` oder `~/snap/chromium/common/LacunaPDF` (Linux).
 
 ## Datenschutz und Grenzen
 - Das Fenster spricht nur mit einem kleinen Dienst auf deinem Rechner (127.0.0.1). Verbindungen nach außen sind für die Oberfläche gesperrt. Ein Klick auf einen Link in einem PDF kann eine Webseite öffnen.
-- Gespeicherte Unterschriften und Stempel können unverschlüsselt im Profilordner `%LOCALAPPDATA%\LacunaPDF` liegen.
+- Gespeicherte Unterschriften und Stempel können unverschlüsselt im Profilordner liegen (Pfade oben).
 - Noch wenig erprobt: Formulare, Drucken, große und digital signierte Dateien.
 - Noch nicht enthalten: Texterkennung, Verkleinern, Passwortschutz, Umwandeln.
 

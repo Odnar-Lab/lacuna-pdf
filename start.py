@@ -47,18 +47,38 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 def find_browser():
-    """Edge oder Chrome: beide koennen eine Seite als eigenes Programmfenster zeigen."""
-    for env in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
-        for rel in ("Microsoft/Edge/Application/msedge.exe", "Google/Chrome/Application/chrome.exe"):
-            exe = Path(os.environ.get(env, "")) / rel
-            if exe.is_file():
-                return str(exe)
-    return shutil.which("msedge") or shutil.which("chrome")
+    """Edge, Chrome oder Chromium: sie koennen eine Seite als eigenes Programmfenster zeigen."""
+    if sys.platform == "win32":
+        for env in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
+            for rel in ("Microsoft/Edge/Application/msedge.exe", "Google/Chrome/Application/chrome.exe"):
+                exe = Path(os.environ.get(env, "")) / rel
+                if exe.is_file():
+                    return str(exe)
+    elif sys.platform == "darwin":
+        for base in (Path("/Applications"), Path.home() / "Applications"):
+            for name in ("Microsoft Edge", "Google Chrome", "Chromium"):
+                exe = base / f"{name}.app/Contents/MacOS/{name}"
+                if exe.is_file():
+                    return str(exe)
+    names = ("msedge", "microsoft-edge", "microsoft-edge-stable", "google-chrome", "google-chrome-stable",
+             "chrome", "chromium", "chromium-browser")
+    return next(filter(None, map(shutil.which, names)), None)
+
+
+def profile_home(exe):
+    if os.environ.get("LACUNA_PDF_HOME"):
+        return Path(os.environ["LACUNA_PDF_HOME"])
+    if sys.platform == "win32":
+        return Path(os.environ.get("LOCALAPPDATA", Path.home())) / "LacunaPDF"
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Application Support/LacunaPDF"
+    if exe.startswith("/snap/"):  # Snap-Programme duerfen nicht in versteckte Ordner schreiben
+        return Path.home() / "snap/chromium/common/LacunaPDF"
+    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "LacunaPDF"
 
 
 def window_command(exe):
-    home = Path(os.environ.get("LACUNA_PDF_HOME") or Path(os.environ.get("LOCALAPPDATA", Path.home())) / "LacunaPDF")
-    return [exe, f"--app={URL}", f"--user-data-dir={home / 'Fenster'}", "--window-size=1200,900",
+    return [exe, f"--app={URL}", f"--user-data-dir={profile_home(exe) / 'Fenster'}", "--window-size=1200,900",
             "--no-first-run", "--no-default-browser-check", "--disable-sync", "--disable-extensions"]
 
 
