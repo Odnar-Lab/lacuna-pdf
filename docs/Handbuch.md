@@ -2,7 +2,7 @@
 
 ## Starten
 
-- `Starten.cmd` doppelklicken. Lacuna PDF öffnet ein eigenes Fenster.
+- Einmal `Installieren.cmd` doppelklicken, danach Lacuna PDF über Startmenü oder Desktop starten. Es öffnet ein eigenes Fenster.
 - Eine PDF-Datei ins Fenster ziehen oder auf **PDF öffnen** klicken. Mit **Probeseite ansehen** kannst du gefahrlos alles ausprobieren.
 - Fenster schließen beendet das Programm.
 

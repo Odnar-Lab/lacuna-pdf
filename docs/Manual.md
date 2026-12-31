@@ -2,7 +2,7 @@
 
 ## Start
 
-- Double-click `Starten.cmd`. Lacuna PDF opens in a window of its own. The interface is German; this manual names the German labels.
+- Double-click `Installieren.cmd` once, then start Lacuna PDF from the Start menu or desktop. It opens in a window of its own. The interface is German; this manual names the German labels.
 - Drag a PDF into the window or click **PDF öffnen** (open). **Probeseite ansehen** shows a sample page to try things on.
 - Closing the window ends the program.
 

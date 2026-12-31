@@ -19,10 +19,10 @@
 
 ## Loslegen (Windows)
 1. [Python 3](https://www.python.org/downloads/) installieren, falls es fehlt. Edge oder Chrome müssen vorhanden sein.
-2. Oben auf **Code → Download ZIP** klicken und das ZIP entpacken.
-3. `Starten.cmd` doppelklicken.
+2. Die [neueste Version](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) herunterladen (**Source code (zip)**) und dorthin entpacken, wo das Programm bleiben darf.
+3. `Installieren.cmd` doppelklicken. Danach steht „Lacuna PDF“ im Startmenü und auf dem Desktop. Zum Ausprobieren ohne Verknüpfungen genügt `Starten.cmd`.
 
-Kein Konto, keine Installation weiterer Pakete.
+Kein Konto, keine weiteren Pakete. Entfernen: beide Verknüpfungen, den entpackten Ordner und `%LOCALAPPDATA%\LacunaPDF` löschen (dort liegen auch gespeicherte Unterschriften).
 
 ## Datenschutz und Grenzen
 - Das Fenster spricht nur mit einem kleinen Dienst auf deinem Rechner (127.0.0.1). Verbindungen nach außen sind für die Oberfläche gesperrt. Ein Klick auf einen Link in einem PDF kann eine Webseite öffnen.

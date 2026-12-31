@@ -1,8 +1,6 @@
 @echo off
 cd /d "%~dp0"
-where pythonw >nul 2>nul || (
-  echo Python 3 fehlt. Bitte von https://www.python.org/downloads/ installieren.
-  pause
-  exit /b 1
-)
-start "" pythonw -B start.py
+call "%~dp0_python.cmd"
+if errorlevel 1 exit /b 1
+if defined PYW (start "" %PYW% -B "%~dp0start.py" & exit /b)
+%PY% -B "%~dp0start.py"
