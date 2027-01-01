@@ -111,6 +111,9 @@ if __name__ == "__main__":
     if exe:
         if server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
+        sys.path.insert(0, str(Path(__file__).resolve().parent))  # das mitgelieferte Python sucht dort nicht von selbst
+        import winicon
+        winicon.apply()
         subprocess.run(window_command(exe))  # wartet, bis das Fenster geschlossen ist
     else:
         webbrowser.open(URL)

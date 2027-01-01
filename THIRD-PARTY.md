@@ -12,6 +12,11 @@ Der Ordner `app/vendor` ist der unveränderte Build von EmbedPDF 3.11.0 (ohne So
 - **Fonts for typed signatures**, SIL Open Font License 1.1: Allura, Caveat, Great Vibes (`licenses/*-OFL.txt`)
 - **Noto fonts** (Hebrew, Arabic), © Google, Apache License 2.0 (`licenses/Noto-Apache-2.0.txt`)
 
+## Python (nur im Windows-Paket / Windows package only)
+
+Der Ordner `python` ist das unveränderte „Windows embeddable package“ 3.14.11 von https://www.python.org/, PSF License (`python/LICENSE.txt`).
+The `python` folder is the unmodified Windows embeddable package 3.14.11 from python.org, PSF License.
+
 ## PDFium, BSD 3-Clause
 
 Copyright 2014 The PDFium Authors

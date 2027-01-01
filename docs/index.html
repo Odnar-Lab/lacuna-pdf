@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna PDF – lesen, unterschreiben, schwärzen</title>
+<meta name="description" content="PDFs lesen, kommentieren, unterschreiben, schwärzen und Seiten ordnen, auf dem eigenen Rechner. Kostenlos und ohne Konto.">
+<link rel="icon" href="logo.png">
+<style>
+:root { color-scheme: dark; --bg:#101010; --g:#0bd368; --g2:#4cf08f; --text:#f4f7f5; --muted:#a9b6ae; --card:#171a18; --line:#ffffff1a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:18px/1.6 "Segoe UI", system-ui, sans-serif; overflow-x:hidden; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { text-align:center; padding:48px 0 0; position:relative; }
+header::before { content:""; position:absolute; inset:-200px 0 auto; height:900px; background:radial-gradient(closest-side,#0bd36855,transparent); z-index:-1; animation:pulse 7s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.55; transform:scale(1.12); } }
+.logo { width:min(560px,90%); mix-blend-mode:lighten; }
+h1 { font-size:clamp(2.4rem,7vw,5rem); line-height:1.05; margin:24px 0 20px; letter-spacing:-.02em; }
+.grad { background:linear-gradient(90deg,var(--g2),var(--g),#0a9f7a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { font-size:1.35rem; color:var(--muted); max-width:44rem; margin:0 auto 32px; }
+.btn { display:inline-block; padding:16px 34px; border-radius:999px; font-weight:700; text-decoration:none; margin:6px; transition:transform .15s, box-shadow .15s; }
+.btn.main { background:linear-gradient(90deg,var(--g2),var(--g)); color:#04150c; box-shadow:0 8px 40px #0bd36866; }
+.btn.ghost { border:1px solid var(--line); color:var(--text); }
+.btn:hover { transform:translateY(-3px); }
+.pills { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px 0 0; padding:0; list-style:none; }
+.pills li { border:1px solid #0bd36855; background:#0bd36814; border-radius:999px; padding:5px 16px; font-size:.95rem; }
+.shot { display:block; width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 30px 80px #000a, 0 0 70px #0bd3682e; }
+.hero { margin:56px auto 0; }
+section { padding:96px 0 0; }
+.row { display:grid; grid-template-columns:1fr 1.35fr; gap:48px; align-items:center; }
+.row.flip > div:first-child { order:2; }
+h2 { font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; margin:0 0 16px; }
+.kicker { color:var(--g); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:.85rem; }
+.row p, .row li { color:var(--muted); }
+.levels { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; }
+.card h3 { margin:0 0 6px; }
+.card p { margin:0; color:var(--muted); }
+.card.red { border-color:#f8717199; background:#f871711a; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+
+.cta { margin:110px 0 0; text-align:center; border-radius:28px; padding:64px 24px; background:linear-gradient(135deg,#0bd36833,#0a9f7a11); border:1px solid #0bd36855; }
+code { background:#ffffff14; padding:2px 8px; border-radius:6px; }
+footer { color:var(--muted); font-size:.9rem; text-align:center; padding:56px 0 40px; }
+footer a { color:var(--g2); }
+@media (max-width:860px) { .row, .levels, .grid { grid-template-columns:1fr; } .row.flip > div:first-child { order:0; } section { padding-top:64px; } }
+@media (prefers-reduced-motion:reduce) { header::before { animation:none; } }
+.lang { position:absolute; top:16px; right:0; color:var(--muted); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:.9rem; }
+.ico { display:block; width:34px; height:34px; margin:0 0 16px; fill:none; stroke:var(--g); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+code { white-space:nowrap; }
+.wrap > header { padding-top:72px; }
+nav { position:absolute; top:16px; right:24px; z-index:2; }
+nav button { background:none; cursor:pointer; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 14px; font:inherit; font-size:.9rem; }
+h1 span { background:linear-gradient(90deg,var(--g2),var(--g),#0a9f7a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cta-row { margin:0; }
+.btn { border:1px solid var(--line); color:var(--text); }
+.btn.main { border:0; }
+section > .grid { margin-top:24px; }
+.card h3 { color:var(--text); }
+.card p, li { color:var(--muted); }
+a { color:var(--g2); }
+.btn.main { color:#04150c; }
+.note { color:var(--muted); font-size:.95rem; }
+footer { margin-top:90px; border-top:1px solid var(--line); }
+html[lang=de] [lang=en], html[lang=en] [lang=de] { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><button type="button" id="lang">English</button></nav>
+<header>
+<img class="logo" lang="de" src="banner-de.png" alt="Lacuna PDF">
+<img class="logo" lang="en" src="banner-en.png" alt="Lacuna PDF">
+<h1 lang="de">Deine PDFs.<br><span>Dein Rechner.</span></h1>
+<h1 lang="en">Your PDFs.<br><span>Your computer.</span></h1>
+<p class="lead" lang="de">Lesen, kommentieren, unterschreiben, schwärzen und Seiten ordnen, in einem eigenen Fenster. Kostenlos und ohne Konto.</p>
+<p class="lead" lang="en">Read, comment, sign, redact and arrange pages in a window of its own. Free and with no account.</p>
+<div class="cta-row">
+<a class="btn main" href="https://github.com/Odnar-Lab/lacuna-pdf/releases/latest"><span lang="de">Herunterladen</span><span lang="en">Download</span></a>
+<a class="btn" href="https://github.com/Odnar-Lab/lacuna-pdf"><span lang="de">Quelltext auf GitHub</span><span lang="en">Source on GitHub</span></a>
+<a class="btn" lang="de" href="Handbuch.html">Handbuch</a>
+<a class="btn" lang="en" href="Manual.html">Manual</a>
+</div>
+<div class="hero"><img class="shot" src="unterschrift.jpg" alt="Eine gesetzte Unterschrift auf einer PDF-Seite"></div>
+</header>
+<section>
+<h2 lang="de">Das Alltägliche, ohne Umwege</h2>
+<h2 lang="en">The everyday things, without detours</h2>
+<div class="grid">
+<div class="card" lang="de"><h3>Lesen und suchen</h3><p>Blättern, vergrößern und im Text suchen.</p></div>
+<div class="card" lang="en"><h3>Read and search</h3><p>Browse, zoom and search the text.</p></div>
+<div class="card" lang="de"><h3>Kommentieren</h3><p>Notizen, Textmarker, Durchstreichen und Hinweise mit Pfeil.</p></div>
+<div class="card" lang="en"><h3>Comment</h3><p>Notes, highlighter, strikeout and callouts.</p></div>
+<div class="card" lang="de"><h3>Unterschreiben</h3><p>Zeichnen, tippen oder als Bild hochladen und an die richtige Stelle setzen.</p></div>
+<div class="card" lang="en"><h3>Sign</h3><p>Draw, type or upload it and place it where it belongs.</p></div>
+<div class="card" lang="de"><h3>Formulare</h3><p>Vorhandene Felder ausfüllen und neue anlegen.</p></div>
+<div class="card" lang="en"><h3>Forms</h3><p>Fill in fields and add new ones.</p></div>
+<div class="card" lang="de"><h3>Seiten ordnen</h3><p>Sortieren, drehen, löschen, trennen und zusammenfügen.</p></div>
+<div class="card" lang="en"><h3>Arrange pages</h3><p>Reorder, rotate, delete, split and merge.</p></div>
+<div class="card" lang="de"><h3>Schwärzen</h3><p>Entfernt den Inhalt aus der Datei, statt ihn nur zu verdecken.</p></div>
+<div class="card" lang="en"><h3>Redact</h3><p>Removes content from the file instead of covering it.</p></div>
+</div>
+</section>
+<section>
+<h2 lang="de">Markieren wie auf Papier</h2>
+<h2 lang="en">Mark it like on paper</h2>
+<img class="shot" src="kommentieren.jpg" alt="Ein mit dem Textmarker markierter Satz">
+<p class="note" lang="de">Frühe Version: Arbeite mit Kopien und behalte deine Originale. Die Oberfläche ist bisher nur deutsch.</p>
+<p class="note" lang="en">Early version: work on copies and keep your originals. The interface is German for now.</p>
+</section>
+<footer><p>Odnar-Lab · <a href="https://github.com/Odnar-Lab/lacuna-agent">Lacuna Agent</a> · <a href="https://github.com/Odnar-Lab/lacuna-notes">Lacuna Notes</a></p></footer>
+</div>
+<script>
+const b=document.getElementById('lang'),root=document.documentElement;
+const set=l=>{root.lang=l;b.textContent=l==='de'?'English':'Deutsch'};
+if(!navigator.language.startsWith('de'))set('en');
+b.onclick=()=>set(root.lang==='de'?'en':'de');
+</script>
+</body>
+</html>

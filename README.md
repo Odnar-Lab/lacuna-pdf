@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.png" alt="" width="128"></p>
+<p align="center"><img src="docs/banner-en.png" alt="" width="420"></p>
 
 <h1 align="center">Lacuna PDF</h1>
 
@@ -8,7 +8,7 @@
 
 > Early version. Work on copies and keep your originals. The interface is German for now.
 
-**[Manual](docs/Manual.md)**
+**[Website](https://odnar-lab.github.io/lacuna-pdf/)** · **[Manual](docs/Manual.md)**
 
 ## What it does
 - Read, search, notes, highlighter pen, strikeout and underline
@@ -19,7 +19,7 @@
 
 ## Get started
 
-You need [Python](https://www.python.org/downloads/) 3.10 or newer and Edge, Chrome or Chromium. Download the [latest release](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) (**Source code (zip)**), unpack it where the program may stay, and run the installer:
+You need Edge, Chrome or Chromium. **Windows:** download `Lacuna-PDF-…-Windows.zip` from the [latest release](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest); it brings its own Python. **macOS and Linux:** you need [Python](https://www.python.org/downloads/) 3.10 or newer; download **Source code (zip)**. Unpack it where the program may stay, and run the installer:
 
 | System | Install | Afterwards |
 |---|---|---|

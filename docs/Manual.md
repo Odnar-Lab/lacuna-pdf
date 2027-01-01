@@ -13,7 +13,7 @@ At the start you see an almost empty page. Drag a PDF into the window or click *
 
 ## The window
 
-At the top you choose what you want to do: **Ansicht** (view), **Kommentieren** (comment), **Einfügen** (insert), **Formular** (form) or **Schwärzen** (redact). The matching tools appear below. On the left are the sidebar, zoom, hand and arrow, on the right search, the comment list, **save** (down arrow) and **open**.
+At the top you choose what you want to do: **Ansicht** (view), **Kommentieren** (comment), **Einfügen** (insert), **Formular** (form) or **Schwärzen** (redact). The matching tools appear below. On the left are the sidebar, zoom, hand and arrow, on the right search, the comment list, **save** (floppy disk) and **open**.
 
 ![The toolbar in view mode](../app/handbuch/ansicht.jpg)
 *The toolbar in view mode*
@@ -24,8 +24,10 @@ The **hand** moves the page, the **arrow** selects text and items. To put a tool
 
 **Kommentieren** holds everything that leaves a trace in a document. You will mostly want the **highlighter**: choose it and drag across the line. Nearly straight strokes are straightened. Because you draw freely, it also works on scanned pages.
 
-![A highlighted sentence. The small menu below changes colour and comment or deletes the mark.](../app/handbuch/textmarker.jpg)
-*A highlighted sentence. The small menu below changes colour and comment or deletes the mark.*
+When you place a **note**, the comment column opens on the right. Write your text and send it with the small arrow.
+
+![A highlighted sentence](../app/handbuch/textmarker.jpg)
+*A highlighted sentence*
 
 The icons from left to right:
 
@@ -36,8 +38,7 @@ The icons from left to right:
 | **Pen** | draw and scribble |
 | **Highlighter** | colour passages |
 | **Text** | write anywhere on the page |
-| **Insert text, replace text** | proofreading marks |
-| **Callout** | a box pointing at a spot |
+| **Callout (Hinweis mit Pfeil)** | a text box pointing at a spot |
 | **Palette and arrows** | choose colour, undo, redo |
 
 ## Sign
@@ -54,9 +55,13 @@ After **Speichern** (save), click the signature in the sidebar and then the spot
 
 Important: this is a picture of your signature and **not** a qualified electronic signature. Where one is required, it is not enough.
 
+## Stamps
+
+**Einfügen** also holds the **stamps**: confidential, sign here, a check mark and a cross. Pick one and click the spot in the document. **PDF importieren** adds your own stamps.
+
 ## Forms
 
-If a PDF already has fields, click one and type. If not, create your own under **Formular**: choose a tool and drag out the field on the page. There are text field, checkbox, radio button, two kinds of lists, button and signature field.
+If a PDF already has fields, click one and type. If not, create your own under **Formular**: choose a tool and drag out the field on the page. There are text field, checkbox, radio button, two kinds of lists and button. To add your signature, use **Einfügen**.
 
 ![A new text field and checkbox](../app/handbuch/formular.jpg)
 *A new text field and checkbox*
@@ -91,7 +96,7 @@ Third: **save** the file, preferably under a new name. Lacuna PDF rewrites it co
 
 ## Saving
 
-Save with the down arrow or `Ctrl+S`. While Lacuna PDF is young, keep your original and save under a new name. Save before you close the window.
+Save with the floppy disk or `Ctrl+S`. While Lacuna PDF is young, keep your original and save under a new name. If you close the window with unsaved changes, the browser asks first. Choose to cancel and Lacuna PDF offers to save. With several files open, the x on a tab closes only that one.
 
 ## Good to know
 

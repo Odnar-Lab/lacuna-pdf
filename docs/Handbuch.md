@@ -13,7 +13,7 @@ Beim Start siehst du eine fast leere Seite. Zieh eine PDF-Datei in das Fenster o
 
 ## Das Fenster
 
-Oben in der Mitte wählst du, was du tun möchtest: **Ansicht**, **Kommentieren**, **Einfügen**, **Formular** oder **Schwärzen**. Darunter erscheinen dann die passenden Werkzeuge. Links daneben liegen Seitenleiste, Zoom, Hand und Auswahlpfeil, rechts die Suche (Lupe), die Kommentarliste, **Speichern** (Pfeil nach unten) und **Öffnen**.
+Oben in der Mitte wählst du, was du tun möchtest: **Ansicht**, **Kommentieren**, **Einfügen**, **Formular** oder **Schwärzen**. Darunter erscheinen dann die passenden Werkzeuge. Links daneben liegen Seitenleiste, Zoom, Hand und Auswahlpfeil, rechts die Suche (Lupe), die Kommentarliste, **Speichern** (Diskette) und **Öffnen**.
 
 ![Die Leiste in der Ansicht](../app/handbuch/ansicht.jpg)
 *Die Leiste in der Ansicht*
@@ -24,8 +24,10 @@ Mit der **Hand** verschiebst du die Seite, mit dem **Pfeil** wählst du Text und
 
 Unter **Kommentieren** liegt alles, womit du in einem Dokument Spuren hinterlässt. Am häufigsten brauchst du den **Textmarker**: Wähle ihn und zieh über die Zeile. Fast gerade Striche werden geradegezogen. Weil du frei zeichnest, funktioniert das auch auf eingescannten Seiten.
 
-![Ein markierter Satz. Das kleine Menü darunter ändert Farbe und Kommentar oder löscht die Markierung.](../app/handbuch/textmarker.jpg)
-*Ein markierter Satz. Das kleine Menü darunter ändert Farbe und Kommentar oder löscht die Markierung.*
+Setzt du eine **Notiz**, öffnet sich rechts die Kommentarspalte. Schreib deinen Text und schick ihn mit dem kleinen Pfeil ab.
+
+![Ein markierter Satz](../app/handbuch/textmarker.jpg)
+*Ein markierter Satz*
 
 Die Symbole von links nach rechts:
 
@@ -36,8 +38,7 @@ Die Symbole von links nach rechts:
 | **Freihandstift** | zeichnen und kritzeln |
 | **Textmarker** | Stellen farbig hervorheben |
 | **Text** | frei auf die Seite schreiben |
-| **Text einfügen, Text ersetzen** | Korrekturzeichen setzen |
-| **Hinweiskästchen** | Kasten mit Zeiger auf eine Stelle |
+| **Hinweis mit Pfeil** | Kasten mit Text, der auf eine Stelle zeigt |
 | **Palette und Pfeile** | Farbe wählen, rückgängig, wiederholen |
 
 ## Unterschreiben
@@ -54,9 +55,13 @@ Nach dem **Speichern** klickst du die Unterschrift in der Seitenleiste an und da
 
 Wichtig: Das ist ein Bild deiner Unterschrift und **keine** qualifizierte elektronische Signatur. Wo eine solche vorgeschrieben ist, reicht es nicht.
 
+## Stempel
+
+Unter **Einfügen** liegt auch der **Stempel**: **Vertraulich**, **Hier unterschreiben**, ein Haken und ein Kreuz. Wähle einen aus und klicke auf die Stelle im Dokument. Über **PDF importieren** kannst du eigene Stempel hinzufügen.
+
 ## Formulare
 
-Hat ein PDF schon Felder, klickst du sie einfach an und schreibst los. Fehlen sie, kannst du unter **Formular** selbst welche anlegen: Wähle ein Werkzeug und zieh das Feld auf der Seite auf. Zur Wahl stehen Textfeld, Kontrollkästchen, Optionsfeld, zwei Arten von Listen, Schaltfläche und Unterschriftsfeld.
+Hat ein PDF schon Felder, klickst du sie einfach an und schreibst los. Fehlen sie, kannst du unter **Formular** selbst welche anlegen: Wähle ein Werkzeug und zieh das Feld auf der Seite auf. Zur Wahl stehen Textfeld, Kontrollkästchen, Optionsfeld, zwei Arten von Listen und Schaltfläche. Deine Unterschrift setzt du über **Einfügen**.
 
 ![Ein neu angelegtes Textfeld und ein Kontrollkästchen](../app/handbuch/formular.jpg)
 *Ein neu angelegtes Textfeld und ein Kontrollkästchen*
@@ -91,7 +96,7 @@ Drittens: **Speichere** die Datei, am besten unter neuem Namen. Lacuna PDF schre
 
 ## Speichern
 
-Gespeichert wird mit dem Pfeil nach unten oder mit `Strg+S`. Behalte dein Original und speichere unter einem neuen Namen, solange Lacuna PDF noch jung ist. Speichere, bevor du das Fenster schließt.
+Gespeichert wird mit der Diskette oder mit `Strg+S`. Behalte dein Original und speichere unter einem neuen Namen, solange Lacuna PDF noch jung ist. Schließt du das Fenster mit ungespeicherten Änderungen, fragt der Browser nach. Wähle **Abbrechen**, dann bietet dir Lacuna PDF das Speichern an. Sind mehrere Dateien offen, schließt das x am Reiter nur diese eine.
 
 ## Gut zu wissen
 

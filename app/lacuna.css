@@ -19,3 +19,12 @@ embedpdf-viewer {
   --embedpdf-host-text: var(--text); --embedpdf-host-text-muted: var(--muted);
   --embedpdf-host-border: var(--line); --embedpdf-host-toolbar-border: var(--line); --embedpdf-host-canvas: var(--bg);
 }
+#unsaved { width: min(420px, 90vw); padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); }
+#unsaved::backdrop { background: #0008; }
+#unsaved h2 { margin: 0 0 6px; font-size: 18px; }
+#unsaved p { margin: 0 0 12px; color: var(--muted); }
+#unsaved ul { list-style: none; margin: 0 0 14px; padding: 0; }
+#unsaved li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; overflow-wrap: anywhere; }
+#unsaved button { border: 0; font: inherit; cursor: pointer; }
+#unsaved form { text-align: right; }
+#unsaved form button { background: none; color: var(--accent-strong); }

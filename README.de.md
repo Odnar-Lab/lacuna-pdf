@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.png" alt="" width="128"></p>
+<p align="center"><img src="docs/banner-de.png" alt="" width="420"></p>
 
 <h1 align="center">Lacuna PDF</h1>
 
@@ -8,7 +8,7 @@
 
 > Frühe Version. Arbeite mit Kopien und behalte deine Originale.
 
-**[Handbuch](docs/Handbuch.md)**
+**[Projektseite](https://odnar-lab.github.io/lacuna-pdf/)** · **[Handbuch](docs/Handbuch.md)**
 
 ## Was es kann
 - Lesen, suchen, Notizen, Textmarker, Durchstreichen und Unterstreichen
@@ -19,7 +19,7 @@
 
 ## Loslegen
 
-Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10 und Edge, Chrome oder Chromium. Lade die [neueste Version](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest) herunter (**Source code (zip)**), entpacke sie dorthin, wo das Programm bleiben darf, und starte die Installation:
+Du brauchst Edge, Chrome oder Chromium. **Windows:** Lade `Lacuna-PDF-…-Windows.zip` aus der [neuesten Version](https://github.com/Odnar-Lab/lacuna-pdf/releases/latest); Python ist schon dabei. **macOS und Linux:** Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10; lade **Source code (zip)**. Entpacke die Datei dorthin, wo das Programm bleiben darf, und starte die Installation:
 
 | System | Installieren | Danach |
 |---|---|---|
