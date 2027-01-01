@@ -3,11 +3,39 @@ import './vendor/embedpdf.js';
 const viewer = document.getElementById('viewer');
 const start = document.getElementById('start');
 
+// Deutsch auf deutschen Systemen, sonst Englisch.
+const LANG = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+const T = {
+  de: {
+    file: 'Dokument', notSaved: 'Nicht gespeichert', save: 'Speichern', callout: 'Hinweis mit Pfeil',
+    unsaved: '„{name}“ enthält Änderungen, die nicht gespeichert wurden. Sie gehen verloren.',
+  },
+  en: {
+    file: 'Document', notSaved: 'Not saved', save: 'Save', callout: 'Note with arrow',
+    unsaved: '“{name}” has changes that were not saved. They will be lost.',
+    drop: 'Drag a PDF file into this window.', open: 'Open PDF', sample: 'View sample page', manual: 'Manual',
+    unsavedTitle: 'Not saved yet', unsavedText: 'Without saving, your changes are lost when you close.', keep: 'Continue editing',
+  },
+}[LANG];
+
+if (LANG === 'en') { // index.html ist deutsch, fuer Englisch werden die Texte der Startseite ersetzt
+  const set = (selector, text) => { document.querySelector(selector).textContent = text; };
+  document.documentElement.lang = 'en';
+  set('#start p', T.drop);
+  document.querySelector('#start label').firstChild.textContent = T.open;
+  set('#sample', T.sample);
+  set('#start .hint a', T.manual);
+  document.querySelector('#start .hint a').href = 'manual.html';
+  set('#unsaved h2', T.unsavedTitle);
+  set('#unsaved p', T.unsavedText);
+  set('#unsaved form button', T.keep);
+}
+
 // Speichern schreibt die Datei immer NEU. Ab Werk haengt der Betrachter Aenderungen hinten an,
 // dann bliebe auch geschwaerzter oder geloeschter Inhalt in der Datei lesbar.
 async function save({ viewer: api, documentId }) {
   const id = documentId || api.documents.getActiveId();
-  const name = api.documents.get(id)?.name || 'Dokument.pdf';
+  const name = api.documents.get(id)?.name || `${T.file}.pdf`;
   let handle = null;
   if (window.showSaveFilePicker) { // Windows-Dialog "Speichern unter", sofort nach dem Klick
     try {
@@ -29,7 +57,7 @@ async function save({ viewer: api, documentId }) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   } catch (error) { // lieber gar nicht speichern als mit altem Inhalt
-    window.alert(`Nicht gespeichert: ${error.message || error}`);
+    window.alert(`${T.notSaved}: ${error.message || error}`);
   }
 }
 
@@ -42,7 +70,7 @@ function show(src) {
   }
   viewer.config = {
     src,
-    locale: 'de',
+    locale: LANG,
     features: { forms: true, redaction: true, shapes: false }, // Formular/Schwaerzen ab Werk aus, "Zeichnen" braucht hier niemand
     // Hervorheben und Link blenden wir aus, zum Markieren reicht der Textmarker.
     layout: (layout) => layout.add('document:download', { to: 'main', section: 'end' }).add('document:open', { to: 'main', section: 'end' }),
@@ -50,7 +78,7 @@ function show(src) {
     disable: ['tool:highlight', 'tool:link', 'annotation:link', 'tool:insert-text', 'tool:replace-text', 'tool:signature-field', 'tool:attachment',
       'annotation:comment', 'annotation:stamp-from-selection'], // Kommentar und Stempel raus aus dem Menue an der Auswahl
     icons: { floppy: ['M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2', 'M10 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0', 'M14 4v4H8V4'] },
-    commands: [{ id: 'document:download', label: 'Speichern', icon: 'floppy', shortcut: 'Mod+S', run: save }], // ersetzt den eingebauten Befehl
+    commands: [{ id: 'document:download', label: T.save, icon: 'floppy', shortcut: 'Mod+S', run: save }], // ersetzt den eingebauten Befehl
   };
   adjust();
   tidyStamps();
@@ -62,10 +90,7 @@ function adjust() {
   const annotation = viewer.viewer?.tryGet('annotation');
   const i18n = viewer.viewer?.tryGet('i18n');
   if (!annotation || !i18n) return void setTimeout(adjust, 100);
-  i18n.addTranslations('de', {
-    commands: { annotate: { callout: 'Hinweis mit Pfeil' } },
-    closeUnsaved: { body: '„{name}“ enthält Änderungen, die nicht gespeichert wurden. Sie gehen verloren.' },
-  });
+  i18n.addTranslations(LANG, { commands: { annotate: { callout: T.callout } }, closeUnsaved: { body: T.unsaved } });
   // Eine neue Notiz ist sonst nur ein gelbes Symbol. Also gleich die Kommentarspalte oeffnen und ins Schreibfeld springen.
   // Beides gilt ab Werk je Dokument, deshalb wird jedes geoeffnete einzeln eingestellt.
   const watched = new Set();
@@ -81,7 +106,7 @@ function adjust() {
         if (event.annotation?.subtype !== 'text') return;
         setTimeout(async () => {
           await viewer.viewer.commands.execute('panel:comments');
-          setTimeout(() => viewer.shadowRoot.querySelector('[placeholder^="Kommentar hinzuf"]')?.focus(), 150);
+          setTimeout(() => viewer.shadowRoot.querySelector('[placeholder^="Kommentar hinzuf"], [placeholder^="Add comment"], [placeholder^="Add a comment"]')?.focus(), 150);
         }, 100);
       });
     }
@@ -118,12 +143,12 @@ function offerSave() {
   if (!open.length) return offer.close();
   offer.querySelector('ul').replaceChildren(...open.map((d) => {
     const item = document.createElement('li');
-    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'button', textContent: 'Speichern' });
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'button', textContent: T.save });
     button.onclick = async () => {
       await save({ viewer: viewer.viewer, documentId: d.id });
       setTimeout(offerSave, 300);
     };
-    item.append(Object.assign(document.createElement('span'), { textContent: d.name || 'Dokument' }), button);
+    item.append(Object.assign(document.createElement('span'), { textContent: d.name || T.file }), button);
     return item;
   }));
   if (!offer.open) offer.showModal();
@@ -149,7 +174,7 @@ addEventListener('keydown', (event) => {
       } catch { /* Befehl gerade nicht moeglich */ }
     }
     // Auch die Seitenleiste (Unterschriften, Stempel, Suche) schliessen.
-    viewer.shadowRoot.querySelector('button[aria-label="Schließen"]')?.click();
+    viewer.shadowRoot.querySelector('button[aria-label="Schließen"], button[aria-label="Close"]')?.click();
     // Den Rahmen am Werkzeugknopf wegnehmen, sonst sieht er noch aktiv aus.
     let focused = document.activeElement;
     while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement;
@@ -158,7 +183,7 @@ addEventListener('keydown', (event) => {
 }, true);
 
 document.getElementById('open').addEventListener('change', (e) => e.target.files[0] && show(e.target.files[0]));
-document.getElementById('sample').addEventListener('click', () => show('beispiel.pdf'));
+document.getElementById('sample').addEventListener('click', () => show(LANG === 'de' ? 'beispiel.pdf' : 'beispiel-en.pdf'));
 addEventListener('dragover', (e) => e.preventDefault());
 addEventListener('drop', (e) => {
   e.preventDefault();

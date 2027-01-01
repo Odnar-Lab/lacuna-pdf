@@ -6,7 +6,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-> Early version. Work on copies and keep your originals. The interface is German for now.
+> Early version. Work on copies and keep your originals. The interface is available in English and German.
 
 **[Website](https://odnar-lab.github.io/lacuna-pdf/)** · **[Manual](docs/Manual.md)**
 

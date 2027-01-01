@@ -98,7 +98,7 @@ if __name__ == "__main__":
     except OSError:  # laeuft schon: nur ein weiteres Fenster oeffnen
         server = None
         if not already_running():  # in ein fremdes Fenster soll niemand Dateien ziehen
-            message = f"Port {PORT} ist von einem anderen Programm belegt."
+            message = f"Port {PORT} ist von einem anderen Programm belegt. / Port {PORT} is used by another program."
             if sys.stderr is None:  # pythonw hat keine Konsole
                 import ctypes
                 ctypes.windll.user32.MessageBoxW(None, message, "Lacuna PDF", 0x30)
